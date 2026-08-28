@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: currencyservice
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: currencyservice
+  template:
+    metadata:
+      labels:
+        app: currencyservice
+    spec:
+      containers:
+        - name: currencyservice
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.service.port }}
+          env:
+            - name: PORT
+              value: "7000"
+            - name: COLLECTOR_SERVICE_ADDR
+              value: "{{ .Values.env.COLLECTOR_SERVICE_ADDR }}"
+            - name: ENABLE_TRACING
+              value: "{{ .Values.env.ENABLE_TRACING }}"
+          livenessProbe:
+            grpc:
+              port: {{ .Values.probes.liveness.grpc.port }}
+          readinessProbe:
+            grpc:
+              port: {{ .Values.probes.readiness.grpc.port }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}

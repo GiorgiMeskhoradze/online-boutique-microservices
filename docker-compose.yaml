@@ -1,0 +1,103 @@
+services:
+  frontend:
+    build:
+      context: ./src/frontend
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      PRODUCT_CATALOG_SERVICE_ADDR: "productcatalogservice:3550"
+      CURRENCY_SERVICE_ADDR: "currencyservice:7000"
+      CART_SERVICE_ADDR: "cartservice:7070"
+      RECOMMENDATION_SERVICE_ADDR: "recommendationservice:8080"
+      CHECKOUT_SERVICE_ADDR: "checkoutservice:5050"
+      SHIPPING_SERVICE_ADDR: "shippingservice:50051"
+      AD_SERVICE_ADDR: "adservice:9555"
+      COLLECTOR_SERVICE_ADDR: "otel-collector:4317"
+      ENABLE_TRACING: "0"
+
+  redis:
+    image: redis:alpine
+
+  cartservice:
+    build:
+      context: ./src/cartservice/src
+    platform: linux/amd64
+    environment:
+      REDIS_ADDR: "redis:6379"
+      COLLECTOR_SERVICE_ADDR: "otel-collector:4317"
+      ENABLE_TRACING: "0"
+
+  productcatalogservice:
+    build:
+      context: ./src/productcatalogservice
+    environment:
+      COLLECTOR_SERVICE_ADDR: "otel-collector:4317"
+      ENABLE_TRACING: "0"
+
+  currencyservice:
+    build:
+      context: ./src/currencyservice
+    environment:
+      PORT: "7000"
+      COLLECTOR_SERVICE_ADDR: "otel-collector:4317"
+      ENABLE_TRACING: "0"
+  
+  emailservice:
+    build:
+      context: ./src/emailservice
+    environment:
+      PORT: "8080"
+      COLLECTOR_SERVICE_ADDR: "otel-collector:4317"
+      ENABLE_TRACING: "0"
+
+  checkoutservice:
+    build:
+      context: ./src/checkoutservice
+    environment:
+      PORT: "5050"
+      SHIPPING_SERVICE_ADDR: "shippingservice:50051"
+      PRODUCT_CATALOG_SERVICE_ADDR: "productcatalogservice:3550"
+      CART_SERVICE_ADDR: "cartservice:7070"
+      CURRENCY_SERVICE_ADDR: "currencyservice:7000"
+      EMAIL_SERVICE_ADDR: "emailservice:8080"
+      PAYMENT_SERVICE_ADDR: "paymentservice:50051"
+      COLLECTOR_SERVICE_ADDR: "otel-collector:4317"
+      ENABLE_TRACING: "0"
+  
+  paymentservice:
+    build:
+      context: ./src/paymentservice
+    environment:
+      PORT: "50051"
+      COLLECTOR_SERVICE_ADDR: "otel-collector:4317"
+      ENABLE_TRACING: "0"
+  
+  shippingservice:
+    build:
+      context: ./src/shippingservice
+    environment:
+      PORT: "50051"
+
+  recommendationservice:
+    build:
+      context: ./src/recommendationservice
+    environment:
+      PORT: "8080"
+      COLLECTOR_SERVICE_ADDR: "otel-collector:4317"
+      PRODUCT_CATALOG_SERVICE_ADDR: "productcatalogservice:3550"
+      ENABLE_TRACING: "0"
+    
+  adservice:
+    build:
+      context: ./src/adservice
+    environment:
+      PORT: "9555"
+  
+  loadgenerator:
+    build:
+      context: ./src/loadgenerator
+    environment:
+      FRONTEND_ADDR: "frontend:8080"
+      USERS: "10"
+      RATE: "1"

@@ -1,0 +1,26 @@
+replicaCount: 1
+
+image:
+  repository: 427064007409.dkr.ecr.eu-central-1.amazonaws.com/adservice
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+service:
+  type: ClusterIP
+  port: 9555
+
+resources:
+  requests:
+    cpu: 300m
+    memory: 512Mi
+  limits:
+    cpu: 500m
+    memory: 1Gi
+
+probes:
+  readiness:
+    grpc:
+      port: 9555
+  liveness:
+    grpc:
+      port: 9555
