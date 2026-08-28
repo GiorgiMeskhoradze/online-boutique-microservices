@@ -1,10 +1,14 @@
 replicaCount: 1
 
+# image:
+#   repository: 427064007409.dkr.ecr.eu-central-1.amazonaws.com/loadgenerator
+#   pullPolicy: IfNotPresent
+#   tag: "latest"
 image:
-  repository: 427064007409.dkr.ecr.eu-central-1.amazonaws.com/loadgenerator
-  pullPolicy: IfNotPresent
+  repository: loadgenerator
+  pullPolicy: Never
   tag: "latest"
-
+  
 env:
   FRONTEND_ADDR: "frontend:8080"
   USERS: "10"

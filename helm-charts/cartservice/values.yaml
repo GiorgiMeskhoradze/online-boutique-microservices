@@ -1,8 +1,12 @@
 replicaCount: 1
 
+# image:
+#   repository: 427064007409.dkr.ecr.eu-central-1.amazonaws.com/cartservice
+#   pullPolicy: IfNotPresent
+#   tag: "latest"
 image:
-  repository: 427064007409.dkr.ecr.eu-central-1.amazonaws.com/cartservice
-  pullPolicy: IfNotPresent
+  repository: cartservice
+  pullPolicy: Never
   tag: "latest"
 
 service:

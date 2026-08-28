@@ -1,8 +1,12 @@
 replicaCount: 1
 
+# image:
+#   repository: 427064007409.dkr.ecr.eu-central-1.amazonaws.com/checkoutservice
+#   pullPolicy: IfNotPresent
+#   tag: "latest"
 image:
-  repository: 427064007409.dkr.ecr.eu-central-1.amazonaws.com/checkoutservice
-  pullPolicy: IfNotPresent
+  repository: checkoutservice
+  pullPolicy: Never
   tag: "latest"
 
 service:
