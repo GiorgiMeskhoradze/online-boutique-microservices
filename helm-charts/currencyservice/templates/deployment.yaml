@@ -20,7 +20,7 @@ spec:
             - containerPort: {{ .Values.service.port }}
           env:
             - name: PORT
-              value: "7000"
+              value: "{{ .Values.env.PORT }}"
             - name: COLLECTOR_SERVICE_ADDR
               value: "{{ .Values.env.COLLECTOR_SERVICE_ADDR }}"
             - name: ENABLE_TRACING

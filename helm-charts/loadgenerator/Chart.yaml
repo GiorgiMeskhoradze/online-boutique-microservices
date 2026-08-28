@@ -1,0 +1,6 @@
+apiVersion: v2
+name: loadgenerator
+description: Locust-based traffic generator simulating user shopping flows
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

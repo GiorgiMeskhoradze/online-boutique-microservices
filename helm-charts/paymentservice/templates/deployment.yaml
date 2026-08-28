@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: paymentservice
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: paymentservice
+  template:
+    metadata:
+      labels:
+        app: paymentservice
+    spec:
+      containers:
+        - name: paymentservice
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.service.port }}
+          env:
+            - name: PORT
+              value: "{{ .Values.env.PORT }}"
+            - name: COLLECTOR_SERVICE_ADDR
+              value: "{{ .Values.env.COLLECTOR_SERVICE_ADDR }}"
+            - name: ENABLE_TRACING
+              value: "{{ .Values.env.ENABLE_TRACING }}"
+          livenessProbe:
+            grpc:
+              port: {{ .Values.probes.liveness.grpc.port }}
+          readinessProbe:
+            grpc:
+              port: {{ .Values.probes.readiness.grpc.port }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}

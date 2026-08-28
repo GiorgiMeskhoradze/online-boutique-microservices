@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+        - name: frontend
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.service.port }}
+          env:
+            - name: PORT
+              value: "{{ .Values.env.PORT }}"
+            - name: PRODUCT_CATALOG_SERVICE_ADDR
+              value: "{{ .Values.env.PRODUCT_CATALOG_SERVICE_ADDR }}"
+            - name: CURRENCY_SERVICE_ADDR
+              value: "{{ .Values.env.CURRENCY_SERVICE_ADDR }}"
+            - name: CART_SERVICE_ADDR
+              value: "{{ .Values.env.CART_SERVICE_ADDR }}"
+            - name: RECOMMENDATION_SERVICE_ADDR
+              value: "{{ .Values.env.RECOMMENDATION_SERVICE_ADDR }}"
+            - name: CHECKOUT_SERVICE_ADDR
+              value: "{{ .Values.env.CHECKOUT_SERVICE_ADDR }}"
+            - name: SHIPPING_SERVICE_ADDR
+              value: "{{ .Values.env.SHIPPING_SERVICE_ADDR }}"
+            - name: AD_SERVICE_ADDR
+              value: "{{ .Values.env.AD_SERVICE_ADDR }}"
+            - name: COLLECTOR_SERVICE_ADDR
+              value: "{{ .Values.env.COLLECTOR_SERVICE_ADDR }}"
+            - name: ENABLE_TRACING
+              value: "{{ .Values.env.ENABLE_TRACING }}"
+          livenessProbe:
+            httpGet:
+              path: /_healthz
+              port: {{ .Values.service.port }}
+          readinessProbe:
+            httpGet:
+              path: /_healthz
+              port: {{ .Values.service.port }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}

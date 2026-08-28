@@ -1,0 +1,32 @@
+replicaCount: 1
+
+image:
+  repository: 427064007409.dkr.ecr.eu-central-1.amazonaws.com/recommendationservice
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+service:
+  type: ClusterIP
+  port: 8080
+
+env:
+  PORT: "8080"
+  COLLECTOR_SERVICE_ADDR: "otel-collector:4317"
+  PRODUCT_CATALOG_SERVICE_ADDR: "productcatalogservice:3550"
+  ENABLE_TRACING: "0"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi
+
+probes:
+  readiness:
+    grpc:
+      port: 8080
+  liveness:
+    grpc:
+      port: 8080
